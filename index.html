@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>AI课堂反馈系统 - 第1题</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #333;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    border: 1px solid #999;
+    background: white;
+    border-radius: 8px;
+}
+
+button:hover {
+    background: #eee;
+}
+
+.hidden {
+    display: none;
+}
+
+.bar {
+    width: 300px;
+    height: 20px;
+    background: #ddd;
+    margin: 5px auto;
+    border-radius: 10px;
+}
+
+.bar-inner {
+    height: 20px;
+    background: #4CAF50;
+    border-radius: 10px;
+}
+
+#teacherPanel {
+    margin-top: 40px;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI课堂即时反馈（第1题）</h2>
+
+<p><b>问题：</b>高抬腿30秒后，身体处于什么状态？</p>
+
+<button onclick="vote('A')">A 休息模式</button>
+<button onclick="vote('B')">B 战斗模式</button>
+<button onclick="vote('C')">C 抑制模式</button>
+
+<p id="status">等待学生提交...</p>
+
+<!-- 教师控制按钮 -->
+<div id="teacherPanel">
+
+<h3>教师端控制</h3>
+
+<button onclick="showResult()">显示全班结果</button>
+
+<p id="total"></p>
+
+<div id="resultArea" class="hidden">
+
+<p>A选项</p>
+<div class="bar"><div id="barA" class="bar-inner"></div></div>
+
+<p>B选项</p>
+<div class="bar"><div id="barB" class="bar-inner"></div></div>
+
+<p>C选项</p>
+<div class="bar"><div id="barC" class="bar-inner"></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let data = {A:0, B:0, C:0};
+let total = 0;
+let revealed = false;
+
+function vote(option){
+
+    data[option]++;
+    total++;
+
+    document.getElementById("status").innerText =
+        "已提交，请等待教师分析";
+
+}
+
+function showResult(){
+
+    revealed = true;
+
+    document.getElementById("resultArea").classList.remove("hidden");
+
+    let maxWidth = 300;
+
+    let sum = data.A + data.B + data.C;
+
+    document.getElementById("barA").style.width =
+        (data.A / sum * maxWidth || 0) + "px";
+
+    document.getElementById("barB").style.width =
+        (data.B / sum * maxWidth || 0) + "px";
+
+    document.getElementById("barC").style.width =
+        (data.C / sum * maxWidth || 0) + "px";
+
+    document.getElementById("total").innerText =
+        "总答题人数：" + sum;
+
+}
+
+</script>
+
+</body>
+</html>
